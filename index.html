@@ -15,12 +15,18 @@
         }
 
         body {
-            background-image: url("image.jpg");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            position: relative;
+            isolation: isolate;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: url("image.jpg") center / cover no-repeat;
+            transform: scale(1.15);
         }
 
         .hero {
@@ -35,29 +41,56 @@
             background-image: url("fondo-menu.jpg");
             background-size: cover;
             background-position: center 65%;
-            filter: contrast(1.35) brightness(1.08);
+            filter: blur(2px) brightness(0.55) contrast(1.15);
+            transform: scale(1.03);
         }
 
         #buscador {
             position: static;
-            padding: 8px;
-            font-size: 14px;
+            padding: 10px 12px;
+            font-size: 16px;
             border: 1px solid #ccc;
             border-radius: 4px;
         }
 
-        .youtube-button {
-            position: absolute;
+        .option-buttons {
+            position: fixed;
             bottom: 10px;
             left: 10px;
+            z-index: 2;
+            display: flex;
+            gap: 10px;
+        }
+
+        .option-buttons[hidden] {
+            display: none;
+        }
+
+        .option-buttons a,
+        .menu-back {
             display: inline-block;
-            padding: 5px 10px;
-            font-size: 12px;
+            padding: 7px 12px;
+            font-size: 14px;
             background-color: gray;
             color: #333333;
             border-radius: 15px;
             text-decoration: none;
         }
+
+        .menu-back {
+            position: fixed;
+            top: 145px;
+            left: 10px;
+            z-index: 2;
+            border: 0;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .menu-back[hidden] {
+            display: none;
+        }
+
         .navbar {
             position: relative;
             z-index: 1;
@@ -71,7 +104,7 @@
 
         .logo {
             color: #c5e8e5;
-            font-size: 25px;
+            font-size: 34px;
             font-weight: bold;
         }
 
@@ -86,7 +119,7 @@
         .navbar a {
             color: white;
             text-decoration: none;
-            font-size: 16px;
+            font-size: 20px;
             transition: 0.3s;
         }
 
@@ -105,9 +138,9 @@
 
             <ul>
                 <li><a href="#">Inicio</a></li>
-                <li><a href="#">Música</a></li>
+                <li><a id="music-link" href="#musica" aria-controls="music-buttons" aria-expanded="false">Música</a></li>
                 <li><a href="#">Sobre mí</a></li>
-                <li><a href="#">Contacto</a></li>
+                <li><a id="contact-link" href="#contacto" aria-controls="contact-buttons" aria-expanded="false">Contacto</a></li>
             </ul>
 
             <input id="buscador" type="search" placeholder="Buscar...">
@@ -115,12 +148,54 @@
         </nav>
     </header>
 
-    <a class="youtube-button"
-       href="https://www.spotify.com/"
-       target="_blank"
-       rel="noopener noreferrer">
-       ▶ Spotify
-    </a>
+    <button id="menu-back" class="menu-back" type="button" aria-label="Volver al menú" title="Volver" hidden>←</button>
+    <div id="music-buttons" class="option-buttons" hidden>
+        <a href="https://www.spotify.com/" target="_blank" rel="noopener noreferrer">🎶 Spotify</a>
+        <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer">🎧 Apple Music</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">▶ Youtube</a>
+    </div>
+    <div id="contact-buttons" class="option-buttons" hidden>
+        <a href="https://wa.me/51926271202" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
 
+    <script>
+        const musicLink = document.getElementById("music-link");
+        const contactLink = document.getElementById("contact-link");
+        const musicButtons = document.getElementById("music-buttons");
+        const contactButtons = document.getElementById("contact-buttons");
+        const menuBack = document.getElementById("menu-back");
+        const optionPanels = [
+            { panel: musicButtons, link: musicLink },
+            { panel: contactButtons, link: contactLink }
+        ];
+
+        function openPanel(panelToOpen, linkToOpen) {
+            if (optionPanels.some(({ panel }) => !panel.hidden)) {
+                return;
+            }
+
+            panelToOpen.hidden = false;
+            linkToOpen.setAttribute("aria-expanded", "true");
+            menuBack.hidden = false;
+        }
+
+        musicLink.addEventListener("click", (event) => {
+            event.preventDefault();
+            openPanel(musicButtons, musicLink);
+        });
+
+        contactLink.addEventListener("click", (event) => {
+            event.preventDefault();
+            openPanel(contactButtons, contactLink);
+        });
+
+        menuBack.addEventListener("click", () => {
+            optionPanels.forEach(({ panel, link }) => {
+                panel.hidden = true;
+                link.setAttribute("aria-expanded", "false");
+            });
+            menuBack.hidden = true;
+        });
+    </script>
 </body>
 </html>
