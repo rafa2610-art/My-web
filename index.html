@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JCRafa66</title>
+    <link rel="icon" type="image/jpeg" href="title.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -44,6 +45,26 @@
             background-position: center 65%;
             filter: blur(2px) brightness(0.55) contrast(1.15);
             transform: scale(1.03);
+            animation: eye-open 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+        }
+
+        @keyframes eye-open {
+            0% {
+                opacity: 0.35;
+                filter: blur(8px) brightness(0.35) contrast(1.15);
+                transform: scale(1.12, 0.02);
+            }
+
+            55% {
+                opacity: 1;
+                transform: scale(1.08, 0.76);
+            }
+
+            100% {
+                opacity: 1;
+                filter: blur(2px) brightness(0.55) contrast(1.15);
+                transform: scale(1.03);
+            }
         }
 
         #buscador {
@@ -135,6 +156,141 @@
             transform: scale(1.06);
         }
 
+        .option-buttons a {
+            padding: 9px 14px;
+            border: 1px solid rgba(197, 232, 229, 0.45);
+            background-color: rgba(30, 30, 30, 0.62);
+            color: #c5e8e5;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+        }
+
+        .option-buttons a:hover {
+            background-color: rgba(197, 232, 229, 0.18);
+        }
+
+        .favorite-artists-panel,
+        .favorite-players-panel {
+            position: fixed;
+            top: 145px;
+            left: 50%;
+            z-index: 3;
+            width: min(350px, calc(100vw - 40px));
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            transform: translateX(-50%);
+        }
+
+        .favorite-artists-panel[hidden],
+        .favorite-players-panel[hidden] {
+            display: none;
+        }
+
+        .artist-card,
+        .player-card {
+            padding: 12px;
+            border: 1px solid rgba(197, 232, 229, 0.45);
+            border-radius: 16px;
+            background-color: rgba(30, 30, 30, 0.72);
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        .artist-card {
+            padding: 8px;
+        }
+
+        .player-card {
+            padding: 8px;
+        }
+
+        .artist-card h2,
+        .player-card h2 {
+            margin: 0 0 10px;
+            color: #c5e8e5;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .artist-card h2 {
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        .player-card h2 {
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        .artist-links,
+        .player-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .artist-links a,
+        .player-links a {
+            padding: 7px 10px;
+            border: 1px solid rgba(197, 232, 229, 0.35);
+            border-radius: 12px;
+            background-color: rgba(197, 232, 229, 0.12);
+            color: #c5e8e5;
+            font-size: 13px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .artist-links {
+            gap: 6px;
+        }
+
+        .artist-links a {
+            padding: 5px 8px;
+            font-size: 12px;
+        }
+
+        .player-links {
+            gap: 6px;
+        }
+
+        .player-links a {
+            padding: 5px 8px;
+            font-size: 12px;
+        }
+
+        .artist-links a:hover,
+        .player-links a:hover {
+            background-color: rgba(197, 232, 229, 0.24);
+            transform: scale(1.06);
+        }
+
+        .music-buttons,
+        .contact-buttons {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .music-buttons .music-title,
+        .contact-buttons .contact-title {
+            margin: 0;
+            padding: 0 2px;
+            color: #c5e8e5;
+            font-size: 16px;
+            font-weight: 600;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+        }
+
+        .music-links,
+        .contact-links {
+            display: flex;
+            gap: 10px;
+        }
+
         .menu-back {
             position: fixed;
             top: 145px;
@@ -161,6 +317,107 @@
             display: none;
         }
 
+        body.about-open .about-buttons {
+            top: 145px;
+            bottom: auto;
+            left: 50%;
+            flex-direction: row;
+            gap: 28px;
+            flex-wrap: nowrap;
+            transform: translateX(-50%);
+        }
+
+        body.about-open .about-buttons a {
+            padding: 14px 22px;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        body.artists-open #artists-link {
+            transform: translateX(var(--artists-offset, 0px));
+            animation: artists-button-slide 0.45s ease-out both;
+        }
+
+        body.about-open .menu-back {
+            top: auto;
+            bottom: 10px;
+        }
+
+        body.artists-open .favorite-artists-panel {
+            top: 215px;
+            left: 10px;
+            transform: none;
+            animation: artists-panel-slide 0.5s ease-out both;
+        }
+
+        body.players-open #players-link {
+            transform: translateX(var(--players-offset, 0px));
+            animation: players-button-slide 0.45s ease-out both;
+        }
+
+        body.players-open .favorite-players-panel {
+            top: 215px;
+            right: 10px;
+            left: auto;
+            transform: none;
+            animation: players-panel-slide 0.5s ease-out both;
+        }
+
+        @keyframes artists-button-slide {
+            from {
+                opacity: 0;
+                transform: translateX(0) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(var(--artists-offset, 0px)) scale(1);
+            }
+        }
+
+        @keyframes artists-panel-slide {
+            from {
+                opacity: 0;
+                transform: translateX(-35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes players-button-slide {
+            from {
+                opacity: 0;
+                transform: translateX(0) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(var(--players-offset, 0px)) scale(1);
+            }
+        }
+
+        @keyframes players-panel-slide {
+            from {
+                opacity: 0;
+                transform: translateX(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+
+        body.artists-open .menu-back {
+            top: auto;
+            bottom: 10px;
+        }
+
         .navbar {
             position: relative;
             z-index: 1;
@@ -176,6 +433,24 @@
             color: #c5e8e5;
             font-size: 34px;
             font-weight: bold;
+            animation: logo-pulse 1.2s ease-out 0.2s both;
+        }
+
+        @keyframes logo-pulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            55% {
+                opacity: 1;
+                transform: scale(1.12);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .navbar ul {
@@ -184,6 +459,45 @@
             gap: 30px;
             margin: 0;
             padding: 0;
+        }
+
+        .navbar ul li {
+            opacity: 0;
+            transform-origin: center top;
+            animation: menu-wave 0.7s ease-out both;
+        }
+
+        .navbar ul li:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .navbar ul li:nth-child(2) {
+            animation-delay: 0.32s;
+        }
+
+        .navbar ul li:nth-child(3) {
+            animation-delay: 0.44s;
+        }
+
+        .navbar ul li:nth-child(4) {
+            animation-delay: 0.56s;
+        }
+
+        @keyframes menu-wave {
+            0% {
+                opacity: 0;
+                transform: scale(0.82);
+            }
+
+            55% {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .navbar a {
@@ -229,7 +543,7 @@
             <ul>
                 <li><a href="#">Inicio</a></li>
                 <li><a id="music-link" href="#musica" aria-controls="music-buttons" aria-expanded="false">Música</a></li>
-                <li><a href="#">Sobre mí</a></li>
+                <li><a id="about-link" href="#sobre-mi" aria-controls="about-buttons" aria-expanded="false">Sobre mí</a></li>
                 <li><a id="contact-link" href="#contacto" aria-controls="contact-buttons" aria-expanded="false">Contacto</a></li>
             </ul>
 
@@ -242,22 +556,121 @@
     </header>
 
     <button id="menu-back" class="menu-back" type="button" aria-label="Volver al menú" title="Volver" hidden>←</button>
-    <div id="music-buttons" class="option-buttons" hidden>
-        <a href="https://www.spotify.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify</a>
-        <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-itunes-note" aria-hidden="true"></i> Apple Music</a>
-        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+    <div id="music-buttons" class="option-buttons music-buttons" hidden>
+        <p class="music-title">Escúchame en las siguientes plataformas:</p>
+        <div class="music-links">
+            <a href="https://www.spotify.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify</a>
+            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-itunes-note" aria-hidden="true"></i> Apple Music</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+        </div>
     </div>
-    <div id="contact-buttons" class="option-buttons" hidden>
-        <a href="https://wa.me/51926271202" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-        <a href="https://www.instagram.com/p._rafaeljimenez/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
-        <a href="https://www.tiktok.com/@imrafv10" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a>
+    <div id="contact-buttons" class="option-buttons contact-buttons" hidden>
+        <p class="contact-title">Contáctame para más:</p>
+        <div class="contact-links">
+            <a href="https://wa.me/51926271202" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            <a href="https://www.instagram.com/p._rafaeljimenez/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+            <a href="https://www.tiktok.com/@imrafv10" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a>
+        </div>
     </div>
+    <div id="about-buttons" class="option-buttons about-buttons" hidden>
+        <a id="artists-link" href="#artistas-favoritos" aria-controls="favorite-artists-panel" aria-expanded="false">Artistas favoritos</a>
+        <a href="#biografia">Biografía</a>
+        <a id="players-link" href="#jugadores-favoritos" aria-controls="favorite-players-panel" aria-expanded="false">Deportistas favoritos</a>
+    </div>
+    <section id="favorite-artists-panel" class="favorite-artists-panel" aria-label="Artistas favoritos" hidden>
+        <article class="artist-card">
+            <h2>Kendrick Lamar</h2>
+            <div class="artist-links">
+                <a href="https://www.instagram.com/kendricklamar/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://www.youtube.com/@kendricklamar" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+                <a href="https://open.spotify.com/search/Kendrick%20Lamar" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify</a>
+            </div>
+        </article>
+        <article class="artist-card">
+            <h2>Anuel AA</h2>
+            <div class="artist-links">
+                <a href="https://www.instagram.com/anuel/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://www.youtube.com/@AnuelAA" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+                <a href="https://open.spotify.com/search/Anuel%20AA" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify</a>
+            </div>
+        </article>
+        <article class="artist-card">
+            <h2>El Americano 4KT</h2>
+            <div class="artist-links">
+                <a href="https://www.instagram.com/explore/search/keyword/?q=El%20Americano%204KT" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://www.youtube.com/results?search_query=El+Americano+4KT" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+                <a href="https://open.spotify.com/search/El%20Americano%204KT" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify</a>
+            </div>
+        </article>
+        <article class="artist-card">
+            <h2>Kendo Kaponi</h2>
+            <div class="artist-links">
+                <a href="https://www.instagram.com/kendokaponi/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://www.tiktok.com/@kendokaponi" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a>
+                <a href="https://www.youtube.com/@KendoKaponi" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+                <a href="https://open.spotify.com/search/Kendo%20Kaponi" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify</a>
+            </div>
+        </article>
+    </section>
+    <section id="favorite-players-panel" class="favorite-players-panel" aria-label="Jugadores favoritos" hidden>
+        <article class="player-card">
+            <h2>Kylian Mbappé</h2>
+            <div class="player-links">
+                <a href="https://www.instagram.com/k.mbappe/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://www.tiktok.com/@kylianmbappe" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a>
+                <a href="https://x.com/KMbappe" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X</a>
+                <a href="https://www.youtube.com/@kylianmbappe" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+            </div>
+        </article>
+        <article class="player-card">
+            <h2>Cristiano Ronaldo</h2>
+            <div class="player-links">
+                <a href="https://www.instagram.com/cristiano/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://www.tiktok.com/@cristiano" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a>
+                <a href="https://x.com/Cristiano" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X</a>
+                <a href="https://www.youtube.com/@URCristiano" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+            </div>
+        </article>
+        <article class="player-card">
+            <h2>Yan Diomande</h2>
+            <div class="player-links">
+                <a href="https://www.instagram.com/explore/search/keyword/?q=Yan%20Diomande" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://www.tiktok.com/search?q=Yan%20Diomande" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a>
+                <a href="https://x.com/search?q=Yan%20Diomande" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X</a>
+                <a href="https://www.youtube.com/results?search_query=Yan+Diomande" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+            </div>
+        </article>
+        <article class="player-card">
+            <h2>Rafael Nadal</h2>
+            <div class="player-links">
+                <a href="https://www.instagram.com/rafaelnadal/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://www.tiktok.com/@rafaelnadal" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a>
+                <a href="https://x.com/RafaelNadal" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X</a>
+                <a href="https://www.youtube.com/@rafaelnadal" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+            </div>
+        </article>
+        <article class="player-card">
+            <h2>Mike Tyson</h2>
+            <div class="player-links">
+                <a href="https://www.instagram.com/miketyson/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+                <a href="https://www.tiktok.com/@miketyson" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a>
+                <a href="https://x.com/MikeTyson" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X</a>
+                <a href="https://www.youtube.com/@miketyson" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+            </div>
+        </article>
+    </section>
 
     <script>
         const musicLink = document.getElementById("music-link");
         const contactLink = document.getElementById("contact-link");
+        const aboutLink = document.getElementById("about-link");
         const musicButtons = document.getElementById("music-buttons");
         const contactButtons = document.getElementById("contact-buttons");
+        const aboutButtons = document.getElementById("about-buttons");
+        const artistsLink = document.getElementById("artists-link");
+        const favoriteArtistsPanel = document.getElementById("favorite-artists-panel");
+        const playersLink = document.getElementById("players-link");
+        const favoritePlayersPanel = document.getElementById("favorite-players-panel");
         const menuBack = document.getElementById("menu-back");
         const searchContainer = document.querySelector(".search-container");
         const searchInput = document.getElementById("buscador");
@@ -265,7 +678,8 @@
         const historyStorageKey = "search-history";
         const optionPanels = [
             { panel: musicButtons, link: musicLink },
-            { panel: contactButtons, link: contactLink }
+            { panel: contactButtons, link: contactLink },
+            { panel: aboutButtons, link: aboutLink }
         ];
 
         function closePanels() {
@@ -273,7 +687,12 @@
                 panel.setAttribute("hidden", "");
                 link.setAttribute("aria-expanded", "false");
             });
+            favoriteArtistsPanel.setAttribute("hidden", "");
+            artistsLink.setAttribute("aria-expanded", "false");
+            favoritePlayersPanel.setAttribute("hidden", "");
+            playersLink.setAttribute("aria-expanded", "false");
             menuBack.hidden = true;
+            document.body.classList.remove("about-open", "artists-open", "players-open");
         }
 
         function openPanel(panelToOpen, linkToOpen) {
@@ -285,6 +704,7 @@
             panelToOpen.removeAttribute("hidden");
             linkToOpen.setAttribute("aria-expanded", "true");
             menuBack.hidden = false;
+            document.body.classList.toggle("about-open", panelToOpen === aboutButtons);
         }
 
         musicLink.addEventListener("click", (event) => {
@@ -297,8 +717,89 @@
             openPanel(contactButtons, contactLink);
         });
 
+        aboutLink.addEventListener("click", (event) => {
+            event.preventDefault();
+            if (document.body.classList.contains("artists-open") ||
+                document.body.classList.contains("players-open")) {
+                closePanels();
+            }
+            openPanel(aboutButtons, aboutLink);
+        });
+
+        artistsLink.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            if (!favoriteArtistsPanel.hasAttribute("hidden")) {
+                favoriteArtistsPanel.setAttribute("hidden", "");
+                artistsLink.setAttribute("aria-expanded", "false");
+                document.body.classList.remove("artists-open");
+                return;
+            }
+
+            closePanels();
+            aboutButtons.removeAttribute("hidden");
+            aboutLink.setAttribute("aria-expanded", "true");
+            favoriteArtistsPanel.removeAttribute("hidden");
+            document.body.classList.add("about-open", "artists-open");
+            artistsLink.style.animation = "none";
+            favoriteArtistsPanel.style.animation = "none";
+            artistsLink.style.setProperty("--artists-offset", "0px");
+            void artistsLink.offsetWidth;
+
+            const artistButtonRect = artistsLink.getBoundingClientRect();
+            const artistPanelRect = favoriteArtistsPanel.getBoundingClientRect();
+            const artistButtonCenter = artistButtonRect.left + artistButtonRect.width / 2;
+            const artistPanelCenter = artistPanelRect.left + artistPanelRect.width / 2;
+            const parentScale = Math.hypot(
+                new DOMMatrixReadOnly(getComputedStyle(artistsLink.parentElement).transform).a,
+                new DOMMatrixReadOnly(getComputedStyle(artistsLink.parentElement).transform).b
+            ) || 1;
+            const artistOffset = (artistPanelCenter - artistButtonCenter) / parentScale;
+            artistsLink.style.setProperty("--artists-offset", `${artistOffset}px`);
+            artistsLink.style.animation = "";
+            favoriteArtistsPanel.style.animation = "";
+            artistsLink.setAttribute("aria-expanded", "true");
+            menuBack.hidden = false;
+        });
+
+        playersLink.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            if (!favoritePlayersPanel.hasAttribute("hidden")) {
+                favoritePlayersPanel.setAttribute("hidden", "");
+                playersLink.setAttribute("aria-expanded", "false");
+                document.body.classList.remove("players-open");
+                return;
+            }
+
+            closePanels();
+            aboutButtons.removeAttribute("hidden");
+            aboutLink.setAttribute("aria-expanded", "true");
+            favoritePlayersPanel.removeAttribute("hidden");
+            document.body.classList.add("about-open", "players-open");
+            playersLink.style.animation = "none";
+            favoritePlayersPanel.style.animation = "none";
+            playersLink.style.setProperty("--players-offset", "0px");
+            void playersLink.offsetWidth;
+
+            const playerButtonRect = playersLink.getBoundingClientRect();
+            const playerPanelRect = favoritePlayersPanel.getBoundingClientRect();
+            const playerButtonCenter = playerButtonRect.left + playerButtonRect.width / 2;
+            const playerPanelCenter = playerPanelRect.left + playerPanelRect.width / 2;
+            const parentTransform = getComputedStyle(playersLink.parentElement).transform;
+            const parentMatrix = new DOMMatrixReadOnly(parentTransform);
+            const parentScale = Math.hypot(parentMatrix.a, parentMatrix.b) || 1;
+            const playerOffset = (playerPanelCenter - playerButtonCenter) / parentScale;
+            playersLink.style.setProperty("--players-offset", `${playerOffset}px`);
+            playersLink.style.animation = "";
+            favoritePlayersPanel.style.animation = "";
+
+            playersLink.setAttribute("aria-expanded", "true");
+            menuBack.hidden = false;
+        });
+
         document.querySelectorAll(".navbar ul a").forEach((link) => {
-            if (link !== musicLink && link !== contactLink) {
+            if (link !== musicLink && link !== contactLink && link !== aboutLink) {
                 link.addEventListener("click", (event) => {
                     event.preventDefault();
                     closePanels();
@@ -364,6 +865,7 @@
             });
 
             searchHistory.hidden = history.length === 0;
+
             searchInput.setAttribute("aria-expanded", String(history.length > 0));
         }
 
