@@ -31,154 +31,16 @@
             transform: scale(1.15);
         }
 
-        .fire-effect {
+        body::after {
+            content: "";
             position: fixed;
             inset: 0;
             z-index: 0;
-            overflow: hidden;
+            background: url("transparente.jpg") center / cover no-repeat;
+            transform: scale(1.15);
             pointer-events: none;
-            filter: saturate(1.25);
-        }
-
-        .fire-effect::before {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: 62%;
-            width: 44vw;
-            height: 58vh;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(
-                ellipse at 50% 78%,
-                rgba(255, 90, 0, 0.42) 0,
-                rgba(255, 52, 0, 0.18) 38%,
-                transparent 68%
-            );
-            mix-blend-mode: screen;
-            animation: fire-glow 1.8s ease-in-out infinite alternate;
-        }
-
-        .flame {
-            --x: 50%;
-            --y: 58%;
-            --w: 7vw;
-            --h: 18vh;
-            --speed: 1.15s;
-            --delay: 0s;
-            position: absolute;
-            left: var(--x);
-            top: var(--y);
-            width: var(--w);
-            height: var(--h);
-            transform: translate(-50%, -100%);
-            transform-origin: 50% 100%;
-            clip-path: polygon(
-                50% 0,
-                66% 20%,
-                80% 40%,
-                70% 58%,
-                92% 74%,
-                72% 100%,
-                28% 100%,
-                8% 74%,
-                30% 58%,
-                20% 40%,
-                34% 20%
-            );
-            background:
-                radial-gradient(
-                    ellipse at 50% 88%,
-                    #fff7b0 0 9%,
-                    #ffc400 18%,
-                    #ff6a00 43%,
-                    rgba(255, 40, 0, 0.7) 66%,
-                    transparent 100%
-                );
-            filter: blur(0.35px) drop-shadow(0 0 8px rgba(255, 74, 0, 0.9));
-            mix-blend-mode: screen;
-            opacity: 0.78;
-            animation: flame-dance var(--speed) ease-in-out var(--delay) infinite alternate;
-        }
-
-        .flame:nth-child(2) {
-            --x: 42%;
-            --y: 63%;
-            --w: 6vw;
-            --h: 15vh;
-            --speed: 1.35s;
-            --delay: -0.4s;
-        }
-
-        .flame:nth-child(3) {
-            --x: 58%;
-            --y: 65%;
-            --w: 7vw;
-            --h: 17vh;
-            --speed: 1.05s;
-            --delay: -0.75s;
-        }
-
-        .flame:nth-child(4) {
-            --x: 47%;
-            --y: 73%;
-            --w: 8vw;
-            --h: 13vh;
-            --speed: 1.55s;
-            --delay: -0.2s;
-        }
-
-        .flame:nth-child(5) {
-            --x: 54%;
-            --y: 76%;
-            --w: 9vw;
-            --h: 15vh;
-            --speed: 1.25s;
-            --delay: -0.9s;
-        }
-
-        .flame:nth-child(6) {
-            --x: 64%;
-            --y: 72%;
-            --w: 5vw;
-            --h: 12vh;
-            --speed: 1.45s;
-            --delay: -0.6s;
-        }
-
-        @keyframes flame-dance {
-            0% {
-                opacity: 0.48;
-                transform: translate(-50%, -100%) rotate(-5deg) scale(0.82, 1.08);
-            }
-
-            45% {
-                opacity: 0.86;
-                transform: translate(-48%, -102%) rotate(4deg) scale(1.08, 0.92);
-            }
-
-            100% {
-                opacity: 0.68;
-                transform: translate(-52%, -96%) rotate(-2deg) scale(0.9, 1.15);
-            }
-        }
-
-        @keyframes fire-glow {
-            from {
-                opacity: 0.55;
-                transform: translate(-50%, -50%) scale(0.92);
-            }
-
-            to {
-                opacity: 1;
-                transform: translate(-50%, -50%) scale(1.08);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .fire-effect::before,
-            .flame {
-                animation: none;
-            }
+            animation: character-fire-flicker 1.8s ease-in-out infinite alternate;
+            will-change: filter;
         }
 
         .hero {
@@ -704,19 +566,146 @@
         .navbar a:hover::after {
             transform: scaleX(1.1);
         }
+
+        #buscador,
+        .search-history {
+            border-color: rgba(255, 105, 0, 0.95);
+            box-shadow:
+                0 0 4px #ffbc00,
+                0 0 10px rgba(255, 83, 0, 0.9),
+                0 0 18px rgba(255, 38, 0, 0.48),
+                inset 0 0 8px rgba(255, 91, 0, 0.24);
+            animation: fire-border-flicker 1.8s ease-in-out infinite alternate;
+        }
+
+        .option-buttons a,
+        .artist-links a,
+        .player-links a,
+        .menu-back {
+            border-color: rgba(91, 75, 255, 0.95);
+            box-shadow:
+                0 0 4px #00d9ff,
+                0 0 10px rgba(91, 75, 255, 0.92),
+                0 0 18px rgba(180, 50, 255, 0.58),
+                inset 0 0 8px rgba(91, 75, 255, 0.28);
+            animation: blue-violet-button-flicker 1.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes fire-border-flicker {
+            0% {
+                border-color: rgba(255, 88, 0, 0.82);
+                box-shadow:
+                    0 0 3px #ff9d00,
+                    0 0 8px rgba(255, 62, 0, 0.72),
+                    0 0 14px rgba(255, 33, 0, 0.38),
+                    inset 0 0 6px rgba(255, 80, 0, 0.18);
+            }
+
+            55% {
+                border-color: rgba(255, 180, 0, 0.96);
+                box-shadow:
+                    0 0 5px #ffd000,
+                    0 0 12px rgba(255, 97, 0, 0.92),
+                    0 0 22px rgba(255, 40, 0, 0.52),
+                    inset 0 0 9px rgba(255, 111, 0, 0.28);
+            }
+
+            100% {
+                border-color: rgba(255, 61, 0, 0.9);
+                box-shadow:
+                    0 0 4px #ffb000,
+                    0 0 9px rgba(255, 50, 0, 0.82),
+                    0 0 16px rgba(255, 25, 0, 0.42),
+                    inset 0 0 7px rgba(255, 71, 0, 0.22);
+            }
+        }
+
+        @keyframes blue-violet-button-flicker {
+            0% {
+                border-color: rgba(0, 217, 255, 0.9);
+                box-shadow:
+                    0 0 3px #00d9ff,
+                    0 0 9px rgba(91, 75, 255, 0.82),
+                    0 0 16px rgba(180, 50, 255, 0.48),
+                    inset 0 0 6px rgba(91, 75, 255, 0.22);
+            }
+
+            35% {
+                border-color: rgba(115, 72, 255, 0.96);
+                box-shadow:
+                    0 0 5px #22bfff,
+                    0 0 12px rgba(109, 53, 255, 0.96),
+                    0 0 22px rgba(191, 72, 255, 0.68),
+                    inset 0 0 9px rgba(116, 69, 255, 0.3);
+            }
+
+            70% {
+                border-color: rgba(180, 50, 255, 0.92);
+                box-shadow:
+                    0 0 4px #00aaff,
+                    0 0 10px rgba(75, 91, 255, 0.88),
+                    0 0 18px rgba(163, 40, 255, 0.64),
+                    inset 0 0 8px rgba(180, 50, 255, 0.26);
+            }
+
+            100% {
+                border-color: rgba(91, 75, 255, 0.96);
+                box-shadow:
+                    0 0 5px #29dfff,
+                    0 0 13px rgba(116, 69, 255, 0.94),
+                    0 0 21px rgba(190, 54, 255, 0.72),
+                    inset 0 0 9px rgba(91, 75, 255, 0.3);
+            }
+        }
+
+        @keyframes character-fire-flicker {
+            0% {
+                filter:
+                    drop-shadow(-1px 0 3px #00d9ff)
+                    drop-shadow(1px -1px 9px rgba(91, 75, 255, 0.9))
+                    drop-shadow(0 1px 16px rgba(180, 50, 255, 0.62));
+            }
+
+            35% {
+                filter:
+                    drop-shadow(1px -1px 4px #22bfff)
+                    drop-shadow(-1px 1px 11px rgba(109, 53, 255, 0.96))
+                    drop-shadow(1px 0 19px rgba(191, 72, 255, 0.68));
+            }
+
+            70% {
+                filter:
+                    drop-shadow(0 1px 5px #00aaff)
+                    drop-shadow(1px 1px 10px rgba(75, 91, 255, 0.88))
+                    drop-shadow(-1px -1px 17px rgba(163, 40, 255, 0.64));
+            }
+
+            100% {
+                filter:
+                    drop-shadow(-1px -1px 4px #29dfff)
+                    drop-shadow(0 1px 12px rgba(116, 69, 255, 0.94))
+                    drop-shadow(1px 1px 20px rgba(190, 54, 255, 0.72));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #buscador,
+            .search-history {
+                animation: none;
+            }
+
+            .option-buttons a,
+            .artist-links a,
+            .player-links a,
+            .menu-back,
+            body::after {
+                animation: none;
+            }
+        }
     </style>
 </head>
 
 <body>
-    <div class="fire-effect" aria-hidden="true">
-        <span class="flame"></span>
-        <span class="flame"></span>
-        <span class="flame"></span>
-        <span class="flame"></span>
-        <span class="flame"></span>
-        <span class="flame"></span>
-    </div>
-
     <header class="hero">
 
         <nav class="navbar">
